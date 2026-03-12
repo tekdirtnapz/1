@@ -1,0 +1,25 @@
+# 1. Create and enter the project folder
+mkdir -p my_income_project && cd my_income_project && \
+# 2. Create the README with a standard Cash App Button
+echo "# Real-World Income Project 1" > README.md && \
+echo "[![Support \$tekdirty](https://img.shields.io)](https://cash.app\$tekdirty)" >> README.md && \
+echo -e "\n**Protected by AGPL-3.0.** Support the project or pay licensing fees via the button above." >> README.md && \
+# 3. Setup Funding & Security
+mkdir -p .github && \
+echo "custom: ['https://cash.app\$tekdirty']" > .github/FUNDING.yml && \
+cat <<EOF > .gitignore
+.env
+*.pem
+*.key
+credentials/
+node_modules/
+dist/
+.DS_Store
+*.log
+EOF
+# 4. Initialize, commit, and push everything to GitHub
+git init && \
+git add . && \
+git commit -m "Initial commit: Standard monetization and AGPL security" && \
+git branch -M main && \
+gh repo create tekdirtnapz/1 --source=. --public --push --ssh --license agpl-3.0
